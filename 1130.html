@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <meta charset="UTF-8">
+    <title></title>
+    <style>
+        #board{
+            display:grid;
+            grid-template-columns: repeat(4,120 px);
+            grid-template-rows: repeat(4,120 px);
+        }
+        .card{
+            width: 100px;
+            height: 100px;
+            border: solid 1px black;
+            border-radius: 10px;
+            font-size: 64pt;
+            font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif ;
+            text-align: center;
+        }
+        .card:hover{
+            transform: rotate(188deg);
+            transition: transform 0.7s;
+        }
+        .flip{
+            transform: rotate(180deg);
+            transition: transform 0.7s;
+        }
+            /*網格排版*/
+        </style>
+        <script>
+            function getElm(id){
+                return document.getElementById(id);
+            }
+            function getRandom(min,max){
+                return Math.floor(Math.random()*(max-min+1))+min;
+            }
+            function game_start(){
+                let nums=[1,1,2,2,3,3,4,4,5,5,6,6];
+                nums.sort((a,b)=>(Math.random()-0.5))/*遞增或遞減的函式*/
+                
+                nums.forEach((n)=>{
+                    let a=document.createElement("div");
+                    a.className="card";
+                    a.innerHTML=n;
+                    getElm("board").appendChild(a);
+            });
+            let cards=Array.from(document.getElementsByClassName("card"));
+            setTimeout(clearInterval,3000,setInterval)(()=>{
+            )}cards.forEach((c)=>{
+                c.innerHTML=getRandom(1,6);
+            })100;
+        setTimeout(()=>{
+            card.forEach((c,i)=>{
+                c.innerHTML="?";
+            });
+            },3100);
+            function choose(){
+                let me-event.target
+                let card=Array.from(document.getElementsByClassName("card"));
+                let idx=cards.findInex((c)=>(c == me));
+
+                cards[idx].innerHTML=game.nums[idx];
+                if(game.turn[0]==-1){
+                    game.turn[0]==idx;
+                }else{
+                    game.turn[1]=idx;
+                    if(nums[game.turn[0]]==num[game.turn[1]]){
+
+                    }else{
+                        setTimeout(()=>
+                   )},2000;
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div id="board">
+            <button onclick="game_start();">遊戲開始</button>
+            <div id="board"></div>
+    </body>
+</html>
