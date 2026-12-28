@@ -2,7 +2,7 @@
 <html>
     <head>
 <title>小遊戲</title>
-<style>
+        <style>
      #town {
     width: 760px;
     height: 890px;
@@ -27,7 +27,7 @@
     top:50px;
     left:530px
    }
-   .bad{
+   .bad1{
     width: 100px;
     height: 100px;
      background:url("pic/8.png");
@@ -37,27 +37,16 @@
     left:240px;
     transition: all 1s linear;
    }
-
-</style>
-
-
-
+        </style>
     </head>
+    <body>
+        <div id="town"></div>
+            <div id="bro" class="bro"> </div>
+            <div id="sis" class="sis"> </div>
+            <div id="bad1" class="bad1"> </div>
+
         <script>
-            function bro_move(){
-            if(bro.direct.Arrowup){
-                bro.pos.y=Math.max(0,bro.pos.y-1);    
-            }else if(ship.direct.ArrowDown){
-                bro.pos.y=Math.min(800-60,bro.pos.y+1);
-            }
-            if(ship.direct.ArrowLeft){
-                bro.pos.x=Math.max(0,bro.pos.x-1);
-            }
-            if(ship.direct.ArrowRight){
-                bro.pos.x=Math.min(0,bro.pos.x+1);
-            }
-            }
-            let bad;
+            let bad1;
             function getElm(id){
                 return document.getElementById(id);
             }
@@ -65,23 +54,95 @@
                 obj.style.left=`${obj.pos.x}px`;
                 obj.style.top=`${obj.pos.y}px`;
             }
-            function bad_move(){
+            function bad1_move(){
                 let dx=Math.floor(Math.random()*3)-1;
                 let dy=Math.floor(Math.random()*3)-1;
-                bad.pos.x=Math.floor(0,Math.min(760-100,bad.pos.x+dx*10));
-                bad.pos.y=Math.floor(0,Math.min(890-100,bad.pos.y+dy*10));
-                setPos(bad);
+                bad1.pos.x=Math.max(0,Math.min(760-100,bad1.pos.x+dx*90));
+                bad1.pos.y=Math.max(0,Math.min(890-100,bad1.pos.y+dy*90));
+                setPos(bad1);
             }
-            bad=getElm("bad");
-            bad.pos={x:240,y:150};
-            bad.move=setInterval(bad_move,100);
+            bad1=getElm("bad1");
+            bad1.pos={x:240,y:150};
+            bad1.move=setInterval(bad1_move,190);
+            function isStairs(x,y){
+                return x>=500 && x<=620 && y>=290 && y<=560;
+            }
+             function iswater(x,y){
+                return x>=60 && x<=430 && y>=180 && y<=660;
+            }
+            function isCliff(y){
+                return y>=360 && y<=460;
+            }
+            function canMove(who,x,y){
+                if(x<0||x>720-100||y<0||y>910-100)return false;
+                if(isStairs(x,y))return true;
+                if(iswater(x,y))return(who === "bro");
+                if(isCliff(y))return false;
+                return true;
+            }
+
+
+            let bro=getElm("bro");
+            bro.pos={x:140,y:50};
+            bro.direct={};
+            let sis=getElm("sis");
+            sis.pos={x:530,y:50};
+            sis.direct={};
+            window.addEventListener("keydown",(e)=>{
+            if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){
+                e.preventDefault();
+            }
+            if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){
+                bro.direct[e.key]=true;
+            }
+            let key=e.key.toLowerCase();
+            if(["w","a","s","d"].includes(key)){
+                sis.direct[key]=true;
+            }
+            });
+
+            window.addEventListener("keyup",(e)=>{
+            if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){
+                e.preventDefault();
+            }
+            if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.key)){
+                bro.direct[e.key]=false;
+            }
+            let key=e.key.toLowerCase();
+            if(["w","a","s","d"].includes(key)){
+                sis.direct[key]=false;
+            }
+            });
+
+            function tryMove(obj,who,dx,dy){
+                let nextX=obj.pos.x+dx;
+                let nextY=obj.pos.y+dy;
+                if(canMove(who,nextX,nextY)){
+                    obj.pos.x=nextX;
+                    obj.pos.y=nextY;
+                    setPos(obj);
+                }
+            }
+            function bro_move(){
+                let speed=5;
+                if(bro.direct.ArrowUp) tryMove(bro,"bro",0,-speed);
+                if(bro.direct.ArrowDown) tryMove(bro,"bro",0,speed);
+                if(bro.direct.ArrowLeft) tryMove(bro,"bro",-speed,0);
+                if(bro.direct.ArrowRight) tryMove(bro,"bro",speed,0);
+            }
+            function sis_move(){
+                let speed=5;
+                if(sis.direct.w) tryMove(sis,"sis",0,-speed);
+                if(sis.direct.s) tryMove(sis,"sis",0,speed);
+                if(sis.direct.a) tryMove(sis,"sis",-speed,0);
+                if(sis.direct.d) tryMove(sis,"sis",speed,0);
+            }
+            bro.move=setInterval(bro_move,30);
+            sis.move=setInterval(sis_move,30);
+
+            
+    
 
         </script>
-    <body>
-        <div id="town"></div>
-            <div class="bro"></div>
-            <div class="sis"></div>
-            <div class="bad"></div>
-        
-     </body>
+    </body>
 </html>
